@@ -229,6 +229,8 @@
     <string name="open_podcast">Open podcast</string>
     <string name="please_wait_for_data">Please wait until the data is loaded</string>
     <string name="updates_disabled_label">Updates disabled</string>
+    <string name="last_update_check_label">Last update check: %1$s</string>
+    <string name="last_update_check_never">Not checked for updates yet</string>
     <plurals name="updated_feeds_batch_label">
         <item quantity="one">%d subscription updated.</item>
         <item quantity="other">%d subscriptions updated.</item>
