@@ -6,6 +6,7 @@ import android.graphics.LightingColorFilter;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -185,6 +186,16 @@ public class FeedInfoFragment extends Fragment implements MaterialToolbar.OnMenu
 
         viewBinding.urlLabel.setText(feed.getDownloadUrl());
         viewBinding.urlLabel.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_paperclip, 0);
+
+        if (feed.getLastRefreshAttempt() > 0) {
+            viewBinding.header.txtvLastRefresh.setText(getString(R.string.last_update_check_label,
+                    DateUtils.getRelativeDateTimeString(getContext(), feed.getLastRefreshAttempt(),
+                            DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS,
+                            DateUtils.FORMAT_SHOW_TIME)));
+        } else {
+            viewBinding.header.txtvLastRefresh.setText(R.string.last_update_check_never);
+        }
+        viewBinding.header.txtvLastRefresh.setVisibility(View.VISIBLE);
 
         if (feed.getPaymentLinks() == null || feed.getPaymentLinks().size() == 0) {
             viewBinding.supportHeadingLabel.setVisibility(View.GONE);
