@@ -3,6 +3,7 @@ package de.danoeh.antennapod.ui.screen.feed;
 import android.content.res.Configuration;
 import android.graphics.LightingColorFilter;
 import android.os.Bundle;
+import android.text.format.DateUtils;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.KeyEvent;
@@ -504,6 +505,15 @@ public class FeedItemlistFragment extends Fragment implements AdapterView.OnItem
         } else {
             viewBinding.header.txtvUpdatesDisabled.setVisibility(View.GONE);
         }
+        if (feed.getLastRefreshAttempt() > 0) {
+            viewBinding.header.txtvLastRefresh.setText(getString(R.string.last_update_check_label,
+                    DateUtils.getRelativeDateTimeString(getContext(), feed.getLastRefreshAttempt(),
+                            DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS,
+                            DateUtils.FORMAT_SHOW_TIME)));
+        } else {
+            viewBinding.header.txtvLastRefresh.setText(R.string.last_update_check_never);
+        }
+        viewBinding.header.txtvLastRefresh.setVisibility(View.VISIBLE);
         viewBinding.header.txtvTitle.setText(feed.getTitle());
         viewBinding.header.txtvAuthor.setText(feed.getAuthor());
         viewBinding.header.descriptionContainer.setVisibility(View.GONE);
